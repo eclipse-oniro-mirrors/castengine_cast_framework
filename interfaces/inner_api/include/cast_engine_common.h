@@ -82,12 +82,13 @@ enum class EXPORT TriggerType {
     HIPLAY_SCAN_QRCODE = 6,
     HIPLAY_NFC_CONNECT = 7,
     HIPLAY_NET_CONFIG = 8,
+    TriggerType_MAX,
 };
 
 inline bool EXPORT IsTriggerType(int32_t type)
 {
     return (type >= static_cast<int32_t>(TriggerType::UNSPEC_TAG)) &&
-        (type <= static_cast<int32_t>(TriggerType::HIPLAY_NET_CONFIG));
+        (type < static_cast<int32_t>(TriggerType::TriggerType_MAX));
 }
 
 enum class EXPORT DeviceState {
@@ -104,7 +105,6 @@ enum class EXPORT DeviceState {
     AUTHING,
     MIRROR_TO_STREAM,
     STREAM_TO_MIRROR,
-    BLE_CONNECTED,
     DEVICE_STATE_MAX,
 };
 
@@ -130,7 +130,6 @@ enum ConnectStageResult : int32_t {
     CONNECT_FAIL,
     CONNECT_SUCCESS,
     DISCONNECT_START,
-    BLE_CONNECTED,
 };
 
 /*
@@ -158,11 +157,14 @@ enum EXPORT ReasonCode {
     REASON_USER_TIMEOUT = 10008,
     // Peer device is busy
     REASON_DEVICE_IS_BUSY = 10009,
+    // BLE channel is connected in net config scene (reported with AUTHING state).
+    REASON_BLE_CONNECTED = 10018,
+
 };
 
 const EXPORT std::array<std::string, static_cast<size_t>(DeviceState::DEVICE_STATE_MAX)> DEVICE_STATE_STRING = {
     "CONNECTING", "CONNECTED", "PAUSED", "PLAYING", "DISCONNECTING", "DISCONNECTED", "STREAM",
-    "MIRROR_TO_UI", "UI_TO_MIRROR", "UICAST", "AUTHING", "BLE_CONNECTED",
+    "MIRROR_TO_UI", "UI_TO_MIRROR", "UICAST", "AUTHING",
 };
 
 const size_t EXPORT MIRROR_TO_STREAM_APP_LIST_LEN = 5;
@@ -631,7 +633,6 @@ struct EXPORT CastRemoteDevice {
     bool isSupportDeviceCast{ false };
     std::vector<ServiceInfo> serviceInfos;
     std::string brMac{""};
-    bool isSupportNetworkConfig{false};
 };
 
 enum HiPlayCapability : uint32_t {

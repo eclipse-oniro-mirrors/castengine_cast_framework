@@ -203,6 +203,8 @@ static napi_value ExportEventCode(napi_env env)
     (void)SetNamedProperty(env, result, "REASON_USER_TIMEOUT", static_cast<int32_t>(ReasonCode::REASON_USER_TIMEOUT));
     (void)SetNamedProperty(env, result, "REASON_DEVICE_IS_BUSY",
                            static_cast<int32_t>(ReasonCode::REASON_DEVICE_IS_BUSY));
+    (void)SetNamedProperty(env, result, "REASON_BLE_CONNECTED",
+                           static_cast<int32_t>(ReasonCode::REASON_BLE_CONNECTED));
 
     NAPI_CALL(env, napi_object_freeze(env, result));
     return result;
