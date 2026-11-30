@@ -157,8 +157,6 @@ enum EXPORT ReasonCode {
     REASON_USER_TIMEOUT = 10008,
     // Peer device is busy
     REASON_DEVICE_IS_BUSY = 10009,
-    // BLE channel is connected in net config scene (reported with AUTHING state).
-    REASON_BLE_CONNECTED = 10018,
 };
 
 const EXPORT std::array<std::string, static_cast<size_t>(DeviceState::DEVICE_STATE_MAX)> DEVICE_STATE_STRING = {
